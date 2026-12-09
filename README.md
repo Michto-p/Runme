@@ -6,14 +6,20 @@ sans compte, sans abonnement et sans être liée à un fournisseur.
 
 ## Fonctions
 
-- **Plan de la maison et installation** : dessinez les pièces au doigt ou à la souris, posez les symboles
-  (points lumineux, interrupteurs, prises, RJ45, appareils spécialisés, radiateurs, volets, DAAF, tableau).
-  Les circuits sont créés automatiquement selon la NF C 15-100 (8 points lumineux max, prises de cuisine
-  sur un circuit dédié, un circuit par appareil spécialisé, radiateurs regroupés jusqu'à 3 500 W…) et colorés sur le plan.
-- **Tableau électrique** : choix et répartition des différentiels 30 mA (type A pour plaque, lave-linge et borne,
-  8 circuits max chacun, éclairages et prises répartis), contacteur HC, télérupteurs, rangées de 13 modules
-  avec 20 % de réserve, vue de face avec étiquettes.
-- **Schéma unifilaire** imprimable, **vérification NF C 15-100** pièce par pièce.
+- **Plan architectural** : murs (tracé enchaîné, aimantation, épaisseur 7 à 30 cm), pièces rectangulaires ou
+  de forme libre (L, polygones), murs générés depuis les pièces, portes, portes doubles, fenêtres, portes-fenêtres,
+  baies coulissantes et portes de garage posées sur les murs (sens d'ouverture réglable), cotes.
+- **Installation** : ~45 symboles rangés par catégorie avec recherche (éclairage, commandes, prises, électroménager,
+  chauffage & volets, communication, sécurité, appareil libre). **Liaisons commande → récepteurs en pointillés**
+  (outil « Relier » ou automatique par pièce). **Calques** (archi, cotes, éclairage, prises, chauffage, liaisons…)
+  à masquer/afficher, liste des éléments triée par pièce, circuit ou catégorie.
+- **Circuits** automatiques selon la NF C 15-100 (8 points lumineux max, prises de cuisine dédiées, un circuit par
+  appareil spécialisé, radiateurs regroupés jusqu'à 3 500 W…) ou **manuels** (affecter un point à un circuit, en créer).
+- **Tableau électrique éditable** : différentiels (nom, type AC/A/F/B, calibre), circuits (étiquette, section,
+  calibre, déplacement entre différentiels, ordre), circuits de réserve, modules (parafoudre, prise, minuterie,
+  horloge, délesteur…), rangées de 13 modules avec 20 % de réserve, **étiquettes imprimables** à l'échelle.
+  Le schéma unifilaire suit les modifications.
+- **Schéma unifilaire** imprimable, **vérification NF C 15-100** (pièces, sections/calibres, type A, liaisons).
 - **Devis généré depuis le plan** : points par pièce, câble métré circuit par circuit depuis le tableau, matériel du tableau et main d'œuvre.
 - **Devis en quelques secondes** : recherche instantanée (Entrée = ajout), raccourcis vers les ouvrages les plus utilisés,
   touchez un ouvrage une deuxième fois pour augmenter la quantité, boutons + / −, titres de section, lignes libres.

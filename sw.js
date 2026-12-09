@@ -1,11 +1,11 @@
 // Service worker : l'application fonctionne entièrement hors ligne.
-const CACHE = 'volta-v2';
+const CACHE = 'volta-v4';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/store.js', 'js/seed.js', 'js/pricing.js', 'js/calc.js', 'js/utils.js', 'js/icons.js',
   'js/views/dashboard.js', 'js/views/docs.js', 'js/views/clients.js', 'js/views/biblio.js',
   'js/views/calculs.js', 'js/views/projets.js',
-  'js/projet/symbols.js', 'js/projet/model.js', 'js/projet/render.js', 'js/projet/exemple.js', 'js/views/reglages.js', 'js/views/print.js',
+  'js/projet/symbols.js', 'js/projet/geom.js', 'js/projet/model.js', 'js/projet/render.js', 'js/projet/exemple.js', 'js/views/reglages.js', 'js/views/print.js',
 ];
 
 self.addEventListener('install', (e) => {

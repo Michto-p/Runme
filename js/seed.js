@@ -50,6 +50,19 @@ const ARTICLES = [
   A('SORTIE-CABLE', 'Sortie de câble', 'u', 'Appareillage', 3.5),
   A('PC-RJ45', 'Prise RJ45 catégorie 6 complète', 'u', 'Communication', 9),
   A('PC-TV', 'Prise TV complète', 'u', 'Communication', 7),
+  // Ajouts v3 (plan complet)
+  A('INT-DBL', 'Interrupteur double allumage complet', 'u', 'Appareillage', 6.5),
+  A('VARIATEUR', 'Variateur LED complet', 'u', 'Appareillage', 22),
+  A('DETECT-MVT', 'Détecteur de mouvement', 'u', 'Appareillage', 28),
+  A('INT-VR', 'Interrupteur de volet roulant', 'u', 'Appareillage', 14),
+  A('PC-ETANCHE', 'Prise 2P+T étanche IP55', 'u', 'Appareillage', 9.5),
+  A('REGLETTE-LED', 'Réglette LED 120 cm', 'u', 'Éclairage', 25),
+  A('HUBLOT', 'Hublot LED extérieur IP65', 'u', 'Éclairage', 19),
+  A('SONNETTE', 'Carillon + bouton de sonnette', 'u', 'Communication', 25),
+  A('VISIOPHONE', 'Visiophone 2 fils', 'u', 'Communication', 160),
+  A('COFFRET-COM', 'Tableau de communication grade 2', 'u', 'Communication', 120),
+  A('THERMOSTAT', 'Thermostat d’ambiance programmable', 'u', 'Chauffage', 45),
+  A('PARAFOUDRE', 'Parafoudre type 2', 'u', 'Tableau', 65),
 ];
 
 const O = (id, nom, famille, heures, composants, unite = 'u') => ({
@@ -98,9 +111,22 @@ const OUVRAGES = [
   O('p-irve', 'Alimentation borne de recharge, borne non fournie (hors câblage)', 'Points (plan)', 1.5, [['SORTIE-CABLE', 1], ['BOI-DER', 1]]),
   O('p-rj45', 'Prise RJ45 cat. 6 (hors câblage)', 'Points (plan)', 0.5, [['PC-RJ45', 1], ['BOI-ENC-1P', 1]]),
   O('p-tv', 'Prise TV (hors câblage)', 'Points (plan)', 0.4, [['PC-TV', 1], ['BOI-ENC-1P', 1]]),
+  // Ajouts v3
+  O('p-reglette', 'Réglette LED (hors câblage)', 'Points (plan)', 0.4, [['REGLETTE-LED', 1]]),
+  O('p-hublot', 'Éclairage extérieur (hors câblage)', 'Points (plan)', 0.5, [['HUBLOT', 1], ['BOI-DER', 1]]),
+  O('p-int2', 'Interrupteur double allumage (hors câblage)', 'Points (plan)', 0.35, [['INT-DBL', 1], ['BOI-ENC-1P', 1]]),
+  O('p-var', 'Variateur (hors câblage)', 'Points (plan)', 0.35, [['VARIATEUR', 1], ['BOI-ENC-1P', 1]]),
+  O('p-det', 'Détecteur de mouvement (hors câblage)', 'Points (plan)', 0.4, [['DETECT-MVT', 1]]),
+  O('p-cmdvr', 'Commande de volet roulant (hors câblage)', 'Points (plan)', 0.35, [['INT-VR', 1], ['BOI-ENC-1P', 1]]),
+  O('p-pc3', 'Prise triple 2P+T 16 A (hors câblage)', 'Points (plan)', 0.6, [['PC-16A', 3], ['BOI-ENC-1P', 3]]),
+  O('p-pce', 'Prise extérieure étanche (hors câblage)', 'Points (plan)', 0.45, [['PC-ETANCHE', 1]]),
+  O('p-thermo', 'Thermostat d’ambiance (hors câblage)', 'Points (plan)', 0.5, [['THERMOSTAT', 1], ['BOI-ENC-1P', 1]]),
+  O('p-sonnette', 'Sonnette (hors câblage)', 'Points (plan)', 0.6, [['SONNETTE', 1]]),
+  O('p-visio', 'Visiophone (hors câblage)', 'Points (plan)', 1.5, [['VISIOPHONE', 1], ['BOI-ENC-1P', 1]]),
+  O('p-coffcom', 'Tableau de communication (hors câblage)', 'Points (plan)', 2, [['COFFRET-COM', 1]]),
 ];
 
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 /** Articles et ouvrages de départ, pour ajouter aux bibliothèques existantes ceux qui manquent. */
 export const seedLibrary = () => ({ articles: ARTICLES.map((a) => ({ ...a })), ouvrages: OUVRAGES.map((o) => structuredClone(o)) });
 
