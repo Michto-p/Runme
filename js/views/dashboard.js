@@ -39,6 +39,7 @@ export function dashboardView() {
         <a class="kpi ${retard.length ? 'alert' : ''}" href="#/factures"><span>Reste à encaisser</span><strong>${eur(montantImpaye)}</strong><small>${impayees.length} facture(s)${retard.length ? ` · <b>${retard.length} en retard</b>` : ''}</small></a>
       </div>
       <div class="quick">
+        <a class="btn" href="#/projets">${icon('plan')} Plan & tableau électrique</a>
         <a class="btn" href="#/clients">${icon('clients')} Clients</a>
         <a class="btn" href="#/biblio">${icon('biblio')} Bibliothèque</a>
         <a class="btn" href="#/calculs">${icon('calc')} Calcul de section</a>

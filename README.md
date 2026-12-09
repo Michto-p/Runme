@@ -6,6 +6,15 @@ sans compte, sans abonnement et sans être liée à un fournisseur.
 
 ## Fonctions
 
+- **Plan de la maison et installation** : dessinez les pièces au doigt ou à la souris, posez les symboles
+  (points lumineux, interrupteurs, prises, RJ45, appareils spécialisés, radiateurs, volets, DAAF, tableau).
+  Les circuits sont créés automatiquement selon la NF C 15-100 (8 points lumineux max, prises de cuisine
+  sur un circuit dédié, un circuit par appareil spécialisé, radiateurs regroupés jusqu'à 3 500 W…) et colorés sur le plan.
+- **Tableau électrique** : choix et répartition des différentiels 30 mA (type A pour plaque, lave-linge et borne,
+  8 circuits max chacun, éclairages et prises répartis), contacteur HC, télérupteurs, rangées de 13 modules
+  avec 20 % de réserve, vue de face avec étiquettes.
+- **Schéma unifilaire** imprimable, **vérification NF C 15-100** pièce par pièce.
+- **Devis généré depuis le plan** : points par pièce, câble métré circuit par circuit depuis le tableau, matériel du tableau et main d'œuvre.
 - **Devis en quelques secondes** : recherche instantanée (Entrée = ajout), raccourcis vers les ouvrages les plus utilisés,
   touchez un ouvrage une deuxième fois pour augmenter la quantité, boutons + / −, titres de section, lignes libres.
   Totaux HT, TVA (20 / 10 / 5,5 / 0 %) et TTC en direct, avec la marge et les heures de main d'œuvre (non imprimées).
@@ -55,6 +64,7 @@ js/app.js           navigation
 js/store.js         données et numérotation
 js/pricing.js       calcul des prix (testé)
 js/calc.js          calculs électriques (testé)
+js/projet/          plan : symboles, circuits, tableau, métré (testé), dessins SVG
 js/views/*.js       écrans
 tests/              node --test
 ```

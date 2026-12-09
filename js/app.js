@@ -7,6 +7,7 @@ import { biblioView, articleEditView, ouvrageEditView } from './views/biblio.js'
 import { calculsView } from './views/calculs.js';
 import { reglagesView } from './views/reglages.js';
 import { printView } from './views/print.js';
+import { projetsView, projetView } from './views/projets.js';
 
 export const APP_NAME = 'Volta';
 
@@ -14,6 +15,7 @@ load();
 
 const NAV = [
   ['', 'Accueil', 'home'],
+  ['projets', 'Plans', 'plan'],
   ['devis', 'Devis', 'devis'],
   ['factures', 'Factures', 'facture'],
   ['clients', 'Clients', 'clients'],
@@ -24,6 +26,8 @@ const NAV = [
 
 const ROUTES = [
   [/^$/, () => dashboardView()],
+  [/^projets$/, () => projetsView()],
+  [/^projets\/([^/]+)(?:\/(plan|tableau|unifilaire|verif))?$/, (id, tab) => projetView(id, tab)],
   [/^devis$/, () => docListView('devis')],
   [/^devis\/(.+)$/, (id) => docEditView('devis', id)],
   [/^factures$/, () => docListView('factures')],

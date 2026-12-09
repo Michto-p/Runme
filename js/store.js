@@ -1,5 +1,5 @@
 // Stockage local (navigateur) : tout fonctionne hors ligne, sans compte ni abonnement.
-import { seedData } from './seed.js';
+import { seedData, seedLibrary, SEED_VERSION } from './seed.js';
 import { articleNet, articleVente, ouvrageCalc } from './pricing.js';
 import { debounce, today, addDays, uid } from './utils.js';
 
@@ -12,8 +12,17 @@ export function load() {
   if (!data || !data.settings) data = seedData();
   const def = seedData();
   data.settings = { ...def.settings, ...data.settings };
-  for (const k of ['articles', 'ouvrages', 'clients', 'devis', 'factures']) data[k] ||= [];
+  for (const k of ['articles', 'ouvrages', 'clients', 'devis', 'factures', 'projets']) data[k] ||= [];
   data.counters ||= {};
+  if ((data.version || 1) < SEED_VERSION) {
+    // Ajoute les nouveaux articles et ouvrages livrés avec la mise à jour, sans toucher aux existants.
+    const lib = seedLibrary();
+    for (const k of ['articles', 'ouvrages']) {
+      const ids = new Set(data[k].map((x) => x.id));
+      for (const x of lib[k]) if (!ids.has(x.id)) data[k].push(x);
+    }
+    data.version = SEED_VERSION;
+  }
   saveNow();
   return data;
 }

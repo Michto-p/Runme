@@ -293,3 +293,56 @@ body.printing .page { max-width: none; padding-bottom: 40px; }
   .p-client { order: 2 !important; margin-left: auto !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* ---------- Projets : plan, tableau, unifilaire */
+.title-input { flex: 1; min-width: 120px; font-size: 1.15rem; font-weight: 700; border-color: transparent; background: transparent; }
+.title-input:hover { border-color: var(--line); }
+.palette { display: flex; gap: 6px; overflow-x: auto; padding: 6px; margin-bottom: 10px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); scrollbar-width: thin; }
+.pal-group { display: flex; gap: 3px; align-items: stretch; padding-right: 6px; border-right: 1px solid var(--line); position: relative; padding-top: 14px; }
+.pal-group:last-child { border-right: 0; }
+.pal-group small { position: absolute; top: 0; left: 2px; font-size: .62rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; }
+.tool { display: flex; flex-direction: column; align-items: center; gap: 1px; width: 58px; padding: 4px 2px; border: 1px solid transparent; border-radius: 9px; background: none; cursor: pointer; color: var(--ink); font: inherit; }
+.tool svg { width: 30px; height: 30px; color: #374151; }
+.tool span { font-size: .64rem; line-height: 1.1; text-align: center; }
+.tool:hover { background: #f3f4f6; }
+.tool.on { background: #fef3c7; border-color: var(--accent); }
+.plan-wrap { display: grid; grid-template-columns: 1fr 260px; gap: 12px; align-items: start; }
+.plan-stage { position: relative; height: min(68vh, 640px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.plan-stage svg { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.plan-stage svg[data-tool="room"], .plan-stage svg[data-tool="symbol"] { cursor: crosshair; }
+.plan-stage .sym, .plan-stage .room { cursor: move; }
+.plan-hint { margin: 0 0 8px; min-height: 1.2em; }
+@media (min-width: 761px) { .palette { flex-wrap: wrap; row-gap: 8px; } }
+.zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.plan-panel { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.plan-panel p { margin: 0; }
+.pp-head { display: flex; align-items: center; gap: 8px; }
+.pp-head svg { width: 34px; height: 34px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: .82rem; }
+.leg { display: inline-flex; align-items: center; gap: 6px; }
+.leg i, .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.leg-title { margin: 14px 0 0; }
+.svg-box { overflow-x: auto; }
+.svg-box svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.checks li { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 8px; font-size: .9rem; }
+.checks b { width: 20px; flex: none; text-align: center; }
+.ck-erreur { background: #fef2f2; color: #991b1b; }
+.ck-attention { background: #fffbeb; color: #92400e; }
+.ck-ok { background: #f0fdf4; color: #166534; }
+.print-only { display: none; }
+@media (max-width: 760px) {
+  .plan-wrap { grid-template-columns: 1fr; }
+  .plan-stage { height: 58vh; margin: 0 -12px; border-radius: 0; border-left: 0; border-right: 0; }
+  .hide-sm { display: none; }
+  .palette { margin: 0 -12px 8px; border-radius: 0; }
+  .tabs { overflow-x: auto; white-space: nowrap; }
+  .nav a { min-width: 40px; font-size: .6rem; }
+}
+@media print {
+  body:has(.print-only:not(:empty)) .page > :not(.print-only) { display: none !important; }
+  .print-only { display: block; padding: 10mm; }
+  .print-only svg { width: 100%; height: auto; max-height: 230mm; }
+  .p-proj h1 { white-space: normal; margin-bottom: 2px; }
+  .p-proj { margin-bottom: 8mm; }
+}

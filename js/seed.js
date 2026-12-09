@@ -39,6 +39,17 @@ const ARTICLES = [
   A('PEIGNE-13', 'Peigne d’alimentation 13 modules', 'u', 'Tableau', 6),
   A('TELERUPT', 'Télérupteur 16 A', 'u', 'Tableau', 19),
   A('CONTACT-HC', 'Contacteur heures creuses 20 A', 'u', 'Tableau', 24),
+  // Ajouts v2 (plan et tableau)
+  A('FIL-H07-4', 'Fil H07V-U 4 mm²', 'm', 'Câbles', 0.6),
+  A('FIL-H07-10', 'Fil H07V-U 10 mm²', 'm', 'Câbles', 1.4),
+  A('DISJ-25', 'Disjoncteur 25 A', 'u', 'Tableau', 8.5),
+  A('DISJ-40', 'Disjoncteur 40 A', 'u', 'Tableau', 12),
+  A('ID-63-A', 'Interrupteur différentiel 63 A 30 mA type A', 'u', 'Tableau', 95),
+  A('ID-63-AC', 'Interrupteur différentiel 63 A 30 mA type AC', 'u', 'Tableau', 52),
+  A('COF-4R', 'Coffret 4 rangées 52 modules', 'u', 'Tableau', 80),
+  A('SORTIE-CABLE', 'Sortie de câble', 'u', 'Appareillage', 3.5),
+  A('PC-RJ45', 'Prise RJ45 catégorie 6 complète', 'u', 'Communication', 9),
+  A('PC-TV', 'Prise TV complète', 'u', 'Communication', 7),
 ];
 
 const O = (id, nom, famille, heures, composants, unite = 'u') => ({
@@ -72,11 +83,30 @@ const OUVRAGES = [
   O('tab-3r', 'Tableau 3 rangées équipé (3 ID + 16 disjoncteurs)', 'Tableau', 7.5,
     [['COF-3R', 1], ['ID-40-AC', 2], ['ID-40-A', 1], ['DISJ-16', 10], ['DISJ-20', 5], ['DISJ-32', 1], ['PEIGNE-13', 3]]),
   O('daaf', 'Détecteur de fumée posé', 'Sécurité', 0.25, [['DAAF', 1]]),
+  // Ajouts v2 : points posés depuis le plan (le câble est métré à part, depuis le tableau).
+  O('p-dcl', 'Point lumineux DCL (hors câblage)', 'Points (plan)', 0.35, [['DCL', 1], ['BOI-ENC-1P', 1]]),
+  O('p-applique', 'Applique murale DCL (hors câblage)', 'Points (plan)', 0.4, [['DCL', 1], ['BOI-ENC-1P', 1]]),
+  O('p-spot', 'Spot LED encastré (hors câblage)', 'Points (plan)', 0.3, [['SPOT-LED', 1]]),
+  O('p-int', 'Interrupteur simple allumage (hors câblage)', 'Points (plan)', 0.3, [['INT-SA', 1], ['BOI-ENC-1P', 1]]),
+  O('p-vv', 'Interrupteur va-et-vient (hors câblage)', 'Points (plan)', 0.35, [['INT-VV', 1], ['BOI-ENC-1P', 1]]),
+  O('p-bp', 'Bouton poussoir (hors câblage)', 'Points (plan)', 0.3, [['BP-POUS', 1], ['BOI-ENC-1P', 1]]),
+  O('p-pc', 'Prise 2P+T 16 A (hors câblage)', 'Points (plan)', 0.35, [['PC-16A', 1], ['BOI-ENC-1P', 1]]),
+  O('p-pc2', 'Prise double 2P+T 16 A (hors câblage)', 'Points (plan)', 0.5, [['PC-16A', 2], ['BOI-ENC-1P', 2]]),
+  O('p-pcs', 'Prise spécialisée 20 A (hors câblage)', 'Points (plan)', 0.4, [['PC-16A', 1], ['BOI-ENC-1P', 1]]),
+  O('p-32', 'Sortie plaque de cuisson 32 A (hors câblage)', 'Points (plan)', 0.5, [['PC-32A', 1], ['BOI-ENC-1P', 1]]),
+  O('p-sortie', 'Sortie de câble appareil (hors câblage)', 'Points (plan)', 0.4, [['SORTIE-CABLE', 1], ['BOI-ENC-1P', 1]]),
+  O('p-irve', 'Alimentation borne de recharge, borne non fournie (hors câblage)', 'Points (plan)', 1.5, [['SORTIE-CABLE', 1], ['BOI-DER', 1]]),
+  O('p-rj45', 'Prise RJ45 cat. 6 (hors câblage)', 'Points (plan)', 0.5, [['PC-RJ45', 1], ['BOI-ENC-1P', 1]]),
+  O('p-tv', 'Prise TV (hors câblage)', 'Points (plan)', 0.4, [['PC-TV', 1], ['BOI-ENC-1P', 1]]),
 ];
+
+export const SEED_VERSION = 2;
+/** Articles et ouvrages de départ, pour ajouter aux bibliothèques existantes ceux qui manquent. */
+export const seedLibrary = () => ({ articles: ARTICLES.map((a) => ({ ...a })), ouvrages: OUVRAGES.map((o) => structuredClone(o)) });
 
 export function seedData() {
   return {
-    version: 1,
+    version: SEED_VERSION,
     settings: {
       nom: 'Mon Entreprise Électricité',
       forme: 'EI',
@@ -108,6 +138,7 @@ export function seedData() {
     clients: [],
     devis: [],
     factures: [],
+    projets: [],
     counters: {},
   };
 }
