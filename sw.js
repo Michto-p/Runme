@@ -1,5 +1,5 @@
 // Service worker : l'application fonctionne entièrement hors ligne.
-const CACHE = 'runme-v1';
+const CACHE = 'volta-v1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
   'js/app.js', 'js/store.js', 'js/seed.js', 'js/pricing.js', 'js/calc.js', 'js/utils.js', 'js/icons.js',

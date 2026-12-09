@@ -1,4 +1,4 @@
-# Runme : devis, factures et calculs pour électriciens
+# Volta : devis, factures et calculs pour électriciens
 
 Une alternative plus simple et plus rapide aux logiciels de chiffrage du type Esabora.
 Web app installable (PWA) : elle fonctionne sur PC, tablette et téléphone, **même hors ligne sur chantier**,

@@ -71,7 +71,7 @@ export function reglagesView() {
       });
       $('[data-rmlogo]', root)?.addEventListener('click', () => { s.logo = ''; saveNow(); $('[data-logo]', root).innerHTML = '<span class="muted small">Pas de logo</span>'; });
       $('[data-export]', root).addEventListener('click', () => {
-        download(`runme-sauvegarde-${today()}.json`, JSON.stringify(db()), 'application/json');
+        download(`volta-sauvegarde-${today()}.json`, JSON.stringify(db()), 'application/json');
       });
       $('[data-import]', root).addEventListener('click', async () => {
         const f = await pickFile('.json,application/json');

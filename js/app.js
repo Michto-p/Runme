@@ -8,6 +8,8 @@ import { calculsView } from './views/calculs.js';
 import { reglagesView } from './views/reglages.js';
 import { printView } from './views/print.js';
 
+export const APP_NAME = 'Volta';
+
 load();
 
 const NAV = [
@@ -40,7 +42,7 @@ function renderNav(path) {
   const section = path.split('/')[0];
   const active = { article: 'biblio', ouvrage: 'biblio', print: '' }[section] ?? section;
   document.getElementById('nav').innerHTML = `
-    <a class="brand" href="#/">${icon('calc')}<span>Runme</span></a>
+    <a class="brand" href="#/">${icon('calc')}<span>${APP_NAME}</span></a>
     ${NAV.map(([href, label, ic]) => `
       <a href="#/${href}" class="${active === href ? 'active' : ''}">${icon(ic)}<span>${label}</span></a>`).join('')}`;
 }
@@ -55,7 +57,7 @@ export function render() {
   }
   if (!view) view = { title: 'Introuvable', html: '<div class="empty">Page introuvable. <a href="#/">Retour à l’accueil</a></div>' };
   document.body.classList.toggle('printing', path.startsWith('print/'));
-  document.title = (view.title ? view.title + ' · ' : '') + 'Runme';
+  document.title = (view.title ? view.title + ' · ' : '') + APP_NAME;
   const main = document.getElementById('view');
   const root = document.createElement('div');
   root.className = 'page';

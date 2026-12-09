@@ -3,11 +3,12 @@ import { seedData } from './seed.js';
 import { articleNet, articleVente, ouvrageCalc } from './pricing.js';
 import { debounce, today, addDays, uid } from './utils.js';
 
-const KEY = 'runme.data.v1';
+const KEY = 'volta.data.v1';
+const OLD_KEY = 'runme.data.v1'; // ancien nom de l'appli
 let data;
 
 export function load() {
-  try { data = JSON.parse(localStorage.getItem(KEY)); } catch { data = null; }
+  try { data = JSON.parse(localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY)); } catch { data = null; }
   if (!data || !data.settings) data = seedData();
   const def = seedData();
   data.settings = { ...def.settings, ...data.settings };
